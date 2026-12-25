@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}دوره‌های آموزشی — آموزشگاه آفاق{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>دوره‌های آموزشی</h1>
+        <p>تمام دوره‌های فعال آموزشگاه به همراه جزئیات کامل</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <!-- فیلتر ساده -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">همه</button>
+            <button class="filter-btn" data-filter="english">انگلیسی</button>
+            <button class="filter-btn" data-filter="german">آلمانی</button>
+            <button class="filter-btn" data-filter="french">فرانسه</button>
+            <button class="filter-btn" data-filter="turkish">ترکی</button>
+            <button class="filter-btn" data-filter="beginner">مبتدی</button>
+            <button class="filter-btn" data-filter="intermediate">متوسط</button>
+            <button class="filter-btn" data-filter="advanced">پیشرفته</button>
+        </div>
+
+        <!-- کارت‌های دوره -->
+        <div class="cards-grid">
+            {% for course in courses %}
+                {% include 'components/course_card.html' with course=course %}
+            {% empty %}
+                <div class="empty-state">هنوز دوره‌ای ثبت نشده است.</div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

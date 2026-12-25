@@ -1,0 +1,18 @@
+{# استفاده: {% include 'components/teacher_card.html' with teacher=teacher %} #}
+<div class="teacher-card">
+    <div class="teacher-avatar">
+        {% if teacher.image %}
+            <img src="{{ teacher.image.url }}" alt="{{ teacher.full_name }}">
+        {% else %}
+            <img src="https://via.placeholder.com/200x200/E6F7F7/0B8585?text={{ teacher.full_name|urlencode }}" alt="{{ teacher.full_name }}">
+        {% endif %}
+    </div>
+
+    <h3 class="teacher-name">{{ teacher.full_name }}</h3>
+    <div class="teacher-lang">{{ teacher.language }}</div>
+    <div class="teacher-degree">{{ teacher.degree }}</div>
+    {% if teacher.experience %}
+        <div class="teacher-exp">{{ teacher.experience }} سابقه تدریس</div>
+    {% endif %}
+    <p class="teacher-bio">{{ teacher.short_bio }}</p>
+</div>

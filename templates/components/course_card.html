@@ -1,0 +1,26 @@
+{# استفاده: {% include 'components/course_card.html' with course=course %} #}
+<div class="course-card" data-lang="{{ course.language_slug }}" data-level="{{ course.level_slug }}">
+    <div class="course-image">
+        {% if course.image %}
+            <img src="{{ course.image.url }}" alt="{{ course.title }}">
+        {% else %}
+            <img src="https://via.placeholder.com/400x250/E6F7F7/0B8585?text={{ course.title|urlencode }}" alt="{{ course.title }}">
+        {% endif %}
+    </div>
+
+    <div class="course-body">
+        <h3 class="course-title">{{ course.title }}</h3>
+
+        <div class="course-meta">
+            <span class="tag tag-lang">{{ course.language }}</span>
+            <span class="tag tag-level">{{ course.level }}</span>
+        </div>
+
+        <p class="course-desc">{{ course.short_description }}</p>
+
+        <div class="course-details">
+            <span>{{ course.duration }}</span>
+            <span>{{ course.sessions }} جلسه</span>
+        </div>
+    </div>
+</div>

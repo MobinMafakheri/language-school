@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}آموزشگاه زبان آفاق — یادگیری واقعی زبان{% endblock %}
+
+{% block content %}
+
+<!-- ===== بخش معرفی اصلی ===== -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-inner">
+            <div>
+                <span class="hero-badge">ثبت‌نام ترم جدید آغاز شد</span>
+                <h1>زبان را <span>واقعی</span> یاد بگیر، نه فقط برای امتحان</h1>
+                <p>
+                    در آموزشگاه آفاق، کلاس‌ها کوچک‌اند، تمرین‌ها کاربردی‌اند و هر جلسه یک قدم به مکالمه روان‌تر نزدیک‌تر می‌شوی.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'course_list' %}" class="btn btn-primary">مشاهده دوره‌ها</a>
+                    <a href="{% url 'teacher_list' %}" class="btn btn-outline">آشنایی با استادان</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1543109740-4bdb38fda756?w=800&auto=format&fit=crop"
+                     alt="کلاس آموزش زبان">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== معرفی کوتاه آموزشگاه ===== -->
+<section class="section">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>درباره آموزشگاه آفاق</h2>
+                <p>
+                    آفاق از سال ۱۳۹۵ فعالیت خود را با یک هدف ساده شروع کرد: آموزش زبانی که در زندگی واقعی به کار بیاید. کلاس‌های ما حداکثر ۱۰ نفره هستند تا هر زبان‌آموز فرصت کافی برای تمرین داشته باشد.
+                </p>
+                <p>
+                    شیوه تدریس ما بر مکالمه و تمرین عملی متمرکز است. از ترم اول، زبان‌آموزان در موقعیت‌های واقعی تمرین می‌کنند و تدریجاً اعتماد به نفس لازم برای صحبت کردن را به دست می‌آورند.
+                </p>
+            </div>
+
+            <div class="about-features">
+                <div class="feature-box">
+                    <h4>کلاس‌های کوچک</h4>
+                    <p>حداکثر ۱۰ نفر در هر کلاس، تا هر زبان‌آموز دیده شود.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>تمرین محور</h4>
+                    <p>تمرکز اصلی روی مکالمه و استفاده از زبان در موقعیت واقعی.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>استادان باتجربه</h4>
+                    <p>همه استادان دارای مدرک تخصصی و سابقه تدریس هستند.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>ارزیابی مستمر</h4>
+                    <p>آزمون‌های دوره‌ای برای سنجش پیشرفت واقعی زبان‌آموزان.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== دوره‌های منتخب ===== -->
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">دوره‌های منتخب</h2>
+                <p class="section-subtitle">چند دوره پرطرفدار آموزشگاه را ببینید</p>
+            </div>
+            <a href="{% url 'course_list' %}" class="section-link">مشاهده همه دوره‌ها ←</a>
+        </div>
+
+        <div class="cards-grid">
+            {% for course in featured_courses %}
+                {% include 'components/course_card.html' with course=course %}
+            {% empty %}
+                <div class="empty-state">هنوز دوره‌ای ثبت نشده است.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===== استادان منتخب ===== -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">استادان ما</h2>
+                <p class="section-subtitle">با چند نفر از استادان آموزشگاه آشنا شوید</p>
+            </div>
+            <a href="{% url 'teacher_list' %}" class="section-link">مشاهده همه استادان ←</a>
+        </div>
+
+        <div class="cards-grid">
+            {% for teacher in featured_teachers %}
+                {% include 'components/teacher_card.html' with teacher=teacher %}
+            {% empty %}
+                <div class="empty-state">هنوز استادی ثبت نشده است.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

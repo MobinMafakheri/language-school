@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}استادان ما — آموزشگاه آفاق{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>استادان ما</h1>
+        <p>اعضای تیم آموزشی آموزشگاه آفاق</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="cards-grid">
+            {% for teacher in teachers %}
+                {% include 'components/teacher_card.html' with teacher=teacher %}
+            {% empty %}
+                <div class="empty-state">هنوز استادی ثبت نشده است.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

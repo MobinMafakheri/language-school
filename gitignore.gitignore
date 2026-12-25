@@ -1,0 +1,27 @@
+# محیط مجازی پایتون
+venv/
+env/
+.venv/
+
+# فایل‌های کش پایتون
+__pycache__/
+*.pyc
+*.pyo
+
+# پایگاه داده محلی
+db.sqlite3
+db.sqlite3-journal
+
+# فایل‌های IDE
+.idea/
+.vscode/
+
+# فایل‌های سیستم
+.DS_Store
+Thumbs.db
+
+# فایل‌های رسانه‌ای آپلود شده توسط کاربر
+media/
+
+# فایل‌های لاگ
+*.log
