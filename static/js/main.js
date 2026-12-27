@@ -39,22 +39,22 @@ document.querySelectorAll('.password-toggle').forEach(btn => {
 });
 
 // فیلتر ساده دوره‌ها (بدون وابستگی به فریم‌ورک)
-const filterBtns = document.querySelectorAll('.filter-btn');
-const courseCards = document.querySelectorAll('.course-card');
+// const filterBtns = document.querySelectorAll('.filter-btn');
+// const courseCards = document.querySelectorAll('.course-card');
 
-filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
+// filterBtns.forEach(btn => {
+//     btn.addEventListener('click', () => {
+//         const filter = btn.dataset.filter;
 
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+//         filterBtns.forEach(b => b.classList.remove('active'));
+//         btn.classList.add('active');
 
-        courseCards.forEach(card => {
-            if (filter === 'all' || card.dataset.lang === filter || card.dataset.level === filter) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    });
-});
+//         courseCards.forEach(card => {
+//             if (filter === 'all' || card.dataset.lang === filter || card.dataset.level === filter) {
+//                 card.style.display = '';
+//             } else {
+//                 card.style.display = 'none';
+//             }
+//         });
+//     });
+// });

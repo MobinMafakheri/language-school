@@ -904,3 +904,164 @@ ul {
     color: var(--text-muted);
     font-size: 14.5px;
 }
+/* ==================== فرم فیلتر دوره‌ها ==================== */
+.filter-form {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-input,
+.filter-select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--text);
+    background: var(--bg);
+    transition: all 0.3s ease;
+}
+
+.filter-input {
+    flex: 1 1 180px;
+    min-width: 140px;
+}
+
+.filter-select {
+    flex: 0 0 auto;
+    min-width: 120px;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23718096' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 10px center;
+    padding-left: 28px;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.filter-input::placeholder {
+    color: #A0AEC0;
+}
+
+.filter-submit {
+    padding: 9px 18px;
+    white-space: nowrap;
+    font-size: 13.5px;
+}
+
+.filter-reset {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: underline;
+    padding: 8px 4px;
+    white-space: nowrap;
+    transition: color var(--transition);
+}
+
+.filter-reset:hover {
+    color: var(--primary);
+}
+
+.filter-count {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    margin-bottom: 14px;
+}
+
+/* حالت پر شده فیلدها (انیمیشن) */
+.filter-input:not(:placeholder-shown) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(14, 165, 165, 0.15);
+    transform: translateY(-3px);
+}
+
+.filter-select:has(option:not([value=""]):checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(14, 165, 165, 0.15);
+    transform: translateY(-3px);
+}
+
+
+.filter-input:hover,
+.filter-select:hover {
+    border-color: var(--primary);
+}
+
+/* موبایل */
+@media (max-width: 640px) {
+    .filter-form {
+        padding: 12px;
+    }
+
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-input,
+    .filter-select {
+        width: 100%;
+        flex: none;
+    }
+
+    .filter-submit {
+        width: 100%;
+    }
+
+    .filter-reset {
+        text-align: center;
+        width: 100%;
+    }
+}
+/* ==================== حالت فعال فیلدهای پر شده ==================== */
+.filter-input:not(:placeholder-shown),
+.filter-select:not(:invalid) {
+    transition: all 0.3s ease;
+}
+
+/* وقتی input جستجو مقدار دارد */
+.filter-input:not(:placeholder-shown) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(14, 165, 165, 0.15);
+    transform: translateY(-3px);
+}
+
+/* وقتی select زبان مقدار دارد (نه "همه") */
+.filter-select:has(option:not([value=""]):checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(14, 165, 165, 0.15);
+    transform: translateY(-3px);
+}
+
+/* افکت hover برای فیلدها (وقتی پر نیستند) */
+.filter-input:hover,
+.filter-select:hover {
+    border-color: var(--primary);
+}
+
+/* transition برای همه فیلدها */
+.filter-input,
+.filter-select {
+    transition: all 0.3s ease;
+}

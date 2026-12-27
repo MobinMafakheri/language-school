@@ -14,24 +14,78 @@
 <section class="section">
     <div class="container">
 
-        <!-- فیلتر ساده -->
-        <div class="filter-bar">
-            <button class="filter-btn active" data-filter="all">همه</button>
-            <button class="filter-btn" data-filter="english">انگلیسی</button>
-            <button class="filter-btn" data-filter="german">آلمانی</button>
-            <button class="filter-btn" data-filter="french">فرانسه</button>
-            <button class="filter-btn" data-filter="turkish">ترکی</button>
-            <button class="filter-btn" data-filter="beginner">مبتدی</button>
-            <button class="filter-btn" data-filter="intermediate">متوسط</button>
-            <button class="filter-btn" data-filter="advanced">پیشرفته</button>
-        </div>
+        <!-- فرم جستجو و فیلتر -->
+        <form method="GET" action="{% url 'course_list' %}" class="filter-form">
+            <div class="filter-row">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="جست‌وجوی دوره..."
+                    value="{{ search_query }}"
+                    class="filter-input"
+                >
+
+                <select name="language" class="filter-select">
+                    <option value="">همه زبان‌ها</option>
+                    <option value="english"
+                        {% if selected_language == 'english' %}selected{% endif %}>
+                        انگلیسی
+                    </option>
+                    <option value="german"
+                        {% if selected_language == 'german' %}selected{% endif %}>
+                        آلمانی
+                    </option>
+                    <option value="french"
+                        {% if selected_language == 'french' %}selected{% endif %}>
+                        فرانسه
+                    </option>
+                    <option value="turkish"
+                        {% if selected_language == 'turkish' %}selected{% endif %}>
+                        ترکی
+                    </option>
+                </select>
+
+                <select name="level" class="filter-select">
+                    <option value="">همه سطح‌ها</option>
+                    <option value="beginner"
+                        {% if selected_level == 'beginner' %}selected{% endif %}>
+                        مبتدی
+                    </option>
+                    <option value="intermediate"
+                        {% if selected_level == 'intermediate' %}selected{% endif %}>
+                        متوسط
+                    </option>
+                    <option value="advanced"
+                        {% if selected_level == 'advanced' %}selected{% endif %}>
+                        پیشرفته
+                    </option>
+                </select>
+
+                <button type="submit" class="btn btn-primary filter-submit">
+                    جست‌وجو و فیلتر
+                </button>
+
+                {% if search_query or selected_language or selected_level %}
+                    <a href="{% url 'course_list' %}" class="filter-reset">
+                        حذف فیلترها
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+
+        <!-- تعداد نتایج -->
+        <p class="filter-count">
+            تعداد دوره‌ها: {{ courses|length }}
+        </p>
 
         <!-- کارت‌های دوره -->
         <div class="cards-grid">
             {% for course in courses %}
                 {% include 'components/course_card.html' with course=course %}
             {% empty %}
-                <div class="empty-state">هنوز دوره‌ای ثبت نشده است.</div>
+                <div class="empty-state">
+                    هیچ دوره‌ای با این مشخصات پیدا نشد.
+                </div>
             {% endfor %}
         </div>
 
