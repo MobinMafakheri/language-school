@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}فروشگاه کتاب‌ها — آموزشگاه آتیه غرب{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>فروشگاه کتاب‌ها</h1>
+        <p>کتاب‌های آموزشی زبان‌های انگلیسی، آلمانی، فرانسه و ترکی</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <!-- فرم جستجو و فیلتر -->
+        <form method="GET" action="{% url 'book_list' %}" class="filter-form">
+            <div class="filter-row">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="جست‌وجوی کتاب یا نویسنده..."
+                    value="{{ search_query }}"
+                    class="filter-input"
+                >
+
+                <select name="language" class="filter-select">
+                    <option value="">همه زبان‌ها</option>
+                    <option value="english" {% if selected_language == 'english' %}selected{% endif %}>انگلیسی</option>
+                    <option value="german" {% if selected_language == 'german' %}selected{% endif %}>آلمانی</option>
+                    <option value="french" {% if selected_language == 'french' %}selected{% endif %}>فرانسه</option>
+                    <option value="turkish" {% if selected_language == 'turkish' %}selected{% endif %}>ترکی</option>
+                </select>
+
+                <select name="level" class="filter-select">
+                    <option value="">همه سطح‌ها</option>
+                    <option value="beginner" {% if selected_level == 'beginner' %}selected{% endif %}>مبتدی</option>
+                    <option value="intermediate" {% if selected_level == 'intermediate' %}selected{% endif %}>متوسط</option>
+                    <option value="advanced" {% if selected_level == 'advanced' %}selected{% endif %}>پیشرفته</option>
+                </select>
+
+                <button type="submit" class="btn btn-primary filter-submit">جست‌وجو و فیلتر</button>
+
+                {% if search_query or selected_language or selected_level %}
+                    <a href="{% url 'book_list' %}" class="filter-reset">حذف فیلترها</a>
+                {% endif %}
+            </div>
+        </form>
+
+        <p class="filter-count">تعداد کتاب‌ها: {{ books|length }}</p>
+
+        <div class="books-grid">
+            {% for book in books %}
+                <a href="{% url 'book_detail' book.pk %}" class="book-card">
+                    <div class="book-cover">
+                        {% if book.image %}
+                            <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                        {% else %}
+                            <img src="https://via.placeholder.com/300x420/E6F7F7/0B8585?text={{ book.title|urlencode }}"
+                                 alt="{{ book.title }}">
+                        {% endif %}
+                        <span class="book-badge">{{ book.language }}</span>
+                    </div>
+
+                    <div class="book-info">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <div class="book-author">{{ book.author }}</div>
+
+                        <div class="book-meta">
+                            <span class="tag tag-level">{{ book.level }}</span>
+                        </div>
+
+                        <div class="book-bottom">
+                            <span class="book-price">{{ book.price }} <small>تومان</small></span>
+                            <span class="book-arrow">←</span>
+                        </div>
+                    </div>
+                </a>
+            {% empty %}
+                <div class="empty-state">هیچ کتابی با این مشخصات پیدا نشد.</div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

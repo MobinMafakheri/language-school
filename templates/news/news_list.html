@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}اخبار آموزشگاه — آموزشگاه آتیه غرب{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div class="container">
+        <h1>اخبار آموزشگاه</h1>
+        <p>تازه‌ترین رویدادها، اطلاعیه‌ها و خبرهای آتیه غرب</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="news-grid">
+            {% for news in news_items %}
+                <div class="news-card">
+                    <div class="news-image">
+                        {% if news.image %}
+                            <img src="{{ news.image.url }}" alt="{{ news.title }}">
+                        {% else %}
+                            <img src="https://via.placeholder.com/600x350/E6F7F7/0B8585?text={{ news.title|urlencode }}"
+                                 alt="{{ news.title }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="news-body">
+                        <time class="news-date">{{ news.published_at|date:"Y/m/d" }}</time>
+                        <h3 class="news-title">{{ news.title }}</h3>
+                        <p class="news-desc">{{ news.short_description }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-state">هنوز خبری منتشر نشده است.</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
