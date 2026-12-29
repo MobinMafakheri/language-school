@@ -2,8 +2,42 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login
 from django.contrib import messages
 from .forms import RegistrationForm
+from django.contrib.auth.forms import AuthenticationForm
+
 def login_view(request):
-    return render(request, 'accounts/login.html')
+    if request.method == "POST":
+        form = AuthenticationForm(request,
+                                  data = request.POST
+                                  )
+        if form.is_valid():
+            user = form.get_user()
+
+            login(request,user)
+
+            if request.POST.get('remember_me'):
+                request.session.set_expiry(60*60*24*14)
+            else:
+                request.session.set_expiry(0)
+            messages.success(
+                request,
+                "با موفقیت وارد حساب کاربری خود شدید "
+            )
+            return redirect('home')
+        else:
+            messages.error(request,
+                           "ورود انجام نشد فیلد ها را به درستی وارد کنید  ")
+    else:
+        form = AuthenticationForm(request)
+
+    context =  {
+        "login_form":form,
+        "active_tab": 'login',
+    }
+    return render(request,
+                    'accounts/login.html',
+                    context)
+
+
 
 def register_view(request):
     if request.method == "POST":

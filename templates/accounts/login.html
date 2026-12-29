@@ -20,7 +20,9 @@
                 <div class="form-group">
                     <label for="login-username">نام کاربری یا شماره موبایل</label>
                     <input type="text" id="login-username" name="username"
-                           placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷" required autocomplete="username">
+                           placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷" required autocomplete="username"
+                           value="{{login_form.username.value|default_if_none:''}}">
+                    {{ login_form.username.errors }}
                 </div>
 
                 <div class="form-group">
@@ -29,7 +31,9 @@
                         <input type="password" id="login-password" name="password"
                                placeholder="رمز عبور خود را وارد کنید" required autocomplete="current-password">
                         <button type="button" class="password-toggle">نمایش</button>
+                        {{ login_form.password.errors }}
                     </div>
+                    {{ login_form.non_field_loginerrors }}
                 </div>
 
                 <div class="form-row">
