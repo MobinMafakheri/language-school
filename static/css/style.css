@@ -1065,3 +1065,167 @@ ul {
 .filter-select {
     transition: all 0.3s ease;
 }
+/* ==================== پیام‌های Django (Messages) ==================== */
+.messages-wrapper {
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    border-right: 4px solid;
+    animation: fadeIn 0.3s ease;
+}
+
+.message:last-child {
+    margin-bottom: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* آیکون */
+.message-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* متن */
+.message-text {
+    flex: 1;
+    line-height: 1.7;
+}
+
+/* دکمه بستن */
+.message-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    color: inherit;
+    opacity: 0.6;
+    padding: 4px 6px;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    flex-shrink: 0;
+    font-family: inherit;
+}
+
+.message-close:hover {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.06);
+}
+
+/* ==================== انواع پیام ==================== */
+
+/* موفقیت (success) */
+.message-success {
+    background: #ECFDF5;
+    color: #065F46;
+    border-right-color: #10B981;
+}
+
+.message-success .message-icon {
+    background: #10B981;
+    color: #fff;
+}
+
+/* خطا (error) */
+.message-error {
+    background: #FEF2F2;
+    color: #991B1B;
+    border-right-color: #EF4444;
+}
+
+.message-error .message-icon {
+    background: #EF4444;
+    color: #fff;
+}
+
+/* هشدار (warning) */
+.message-warning {
+    background: #FFFBEB;
+    color: #92400E;
+    border-right-color: #F59E0B;
+}
+
+.message-warning .message-icon {
+    background: #F59E0B;
+    color: #fff;
+}
+
+/* اطلاعات (info) */
+.message-info {
+    background: #EFF6FF;
+    color: #1E40AF;
+    border-right-color: #3B82F6;
+}
+
+.message-info .message-icon {
+    background: #3B82F6;
+    color: #fff;
+}
+
+/* حالت پیش‌فرض (debug یا tags ناشناخته) */
+.message-debug,
+.message {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-right-color: var(--primary);
+}
+
+.message-debug .message-icon,
+.message:not([class*="message-"]) .message-icon {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* موبایل */
+@media (max-width: 560px) {
+    .message {
+        font-size: 13.5px;
+        padding: 10px 12px;
+    }
+
+    .message-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+    }
+}

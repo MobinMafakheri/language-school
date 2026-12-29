@@ -9,12 +9,12 @@
         <div class="auth-card">
 
             <div class="auth-tabs">
-                <button class="auth-tab active" data-target="loginForm">ورود</button>
-                <button class="auth-tab" data-target="registerForm">ثبت‌نام</button>
+                <button class="auth-tab  {% if active_tab != 'register' %}active{% endif %}" data-target="loginForm">ورود</button>
+                <button class="auth-tab {% if active_tab == 'register'%}active{% endif %}" data-target="registerForm">ثبت‌نام</button>
             </div>
 
             <!-- فرم ورود -->
-            <form id="loginForm" class="auth-form active" method="post" action="{% url 'login' %}">
+            <form id="loginForm" class="auth-form {% if active_tab != 'register' %}active{% endif %}" method="post" action="{% url 'login' %}">
                 {% csrf_token %}
 
                 <div class="form-group">
@@ -49,44 +49,62 @@
             </form>
 
             <!-- فرم ثبت‌نام -->
-            <form id="registerForm" class="auth-form" method="post" action="{% url 'register' %}">
+            <form id="registerForm" class="auth-form{% if active_tab == 'register'%}active{% endif %}" method="post" action="{% url 'register' %}">
                 {% csrf_token %}
 
                 <div class="form-group">
-                    <label for="reg-fullname">نام و نام خانوادگی</label>
-                    <input type="text" id="reg-fullname" name="full_name"
-                           placeholder="مثلاً مریم احمدی" required autocomplete="name">
+                    <label for="reg-fullname">نام </label>
+                    <input type="text" id="reg-fullname" name="first_name"
+                           placeholder="نام خود را وارد کنید " required autocomplete="name" 
+                           value="{{registration_form.first_name.value|default_if_none:''}}">
+                    {{registration_form.first_name.errors}}
+                </div>
+                
+                <div class="form-group">
+                    <label for="reg-fullname">نام خانوادگی</label>
+                    <input type="text" id="reg-fullname" name="last_name"
+                           placeholder="نام خانوادگی خود را وارد کنید" required autocomplete="name" 
+                           value="{{registration_form.last_name.value|default_if_none:''}}">
+                    {{registration_form.last_name.errors}}
                 </div>
 
                 <div class="form-group">
                     <label for="reg-phone">شماره موبایل</label>
-                    <input type="tel" id="reg-phone" name="phone"
-                           placeholder="۰۹۱۲۱۲۳۴۵۶۷" required autocomplete="tel">
+                    <input type="tel" id="reg-phone" name="username"
+                           placeholder="09123456789" required autocomplete="tel"
+                           value="{{registration_form.username.value | default_if_none:''}}">
+                    {{registration_form.username.errors}}
                 </div>
 
                 <div class="form-group">
-                    <label for="reg-email">ایمیل <span style="color:var(--text-muted);font-weight:400;">(اختیاری)</span></label>
+                    <label for="reg-email">ایمیل<span style="color:var(--text-muted);font-weight:400;">(اختیاری)</span></label>
                     <input type="email" id="reg-email" name="email"
-                           placeholder="example@mail.com" autocomplete="email">
+                           placeholder="example@mail.com" autocomplete="email"
+                           value="{{registration_form.email.value | default_if_none:''}}">
+                    {{registration_form.email.errors}}
                 </div>
 
                 <div class="form-group">
                     <label for="reg-password">رمز عبور</label>
                     <div class="password-field">
-                        <input type="password" id="reg-password" name="password"
+                        <input type="password" id="reg-password" name="password1"
                                placeholder="حداقل ۸ کاراکتر" required autocomplete="new-password">
                         <button type="button" class="password-toggle">نمایش</button>
                     </div>
+                    {{registration_form.password1.errors}}
                 </div>
 
                 <div class="form-group">
                     <label for="reg-password2">تکرار رمز عبور</label>
                     <div class="password-field">
-                        <input type="password" id="reg-password2" name="password_confirm"
+                        <input type="password" id="reg-password2" name="password2"
                                placeholder="رمز عبور را دوباره وارد کنید" required autocomplete="new-password">
                         <button type="button" class="password-toggle">نمایش</button>
                     </div>
+                    {{registration_form.password2.errors}}
                 </div>
+
+                {{registration_form.non_field_errors}}
 
                 <button type="submit" class="btn btn-primary auth-submit">ثبت‌نام</button>
 

@@ -16,6 +16,30 @@
 
     {% include 'components/header.html' %}
 
+    <!-- Warning Tape-->
+
+    {% if messages %}
+    <div class="messages-wrapper">
+        <div class="container">
+            {%for message in messages %}
+            <div class="message message-{{message.tags}}" role="alert">
+                <span class="message-icon">
+                    {% if message.tags == 'success'%}✓
+                    {% elif message.tags == 'error'%}✕
+                    {% elif message.tags == 'warning'%}⚠
+                    {% elif message.tags == 'info'%}ℹ
+                    {% else%}•
+                    {% endif %}
+                </span>
+                <span class="message-text">{{message}}</span>
+                <button type="button" class="message-close" 
+                onclick="this.parentElement.remove()" aria-label="بستن">×</button>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {%endif%}
+
     <main>
         {% block content %}{% endblock %}
     </main>
@@ -23,5 +47,18 @@
     {% include 'components/footer.html' %}
 
     <script src="{% static 'js/main.js' %}"></script>
+    <script>
+    // محو خودکار پیام‌ها بعد از ۵ ثانیه
+    document.querySelectorAll('.message').forEach(function (msg) {
+        setTimeout(function () {
+            msg.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            msg.style.opacity = '0';
+            msg.style.transform = 'translateX(20px)';
+            setTimeout(function () {
+                msg.remove();
+            }, 500);
+        }, 5000);
+    });
+    </script>
 </body>
 </html>
