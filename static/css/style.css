@@ -1229,3 +1229,194 @@ ul {
         font-size: 12px;
     }
 }
+/* ==================== صفحه حساب کاربری ==================== */
+.account-section {
+    padding: 64px 0;
+    background: var(--bg-soft);
+    min-height: calc(100vh - 72px - 300px);
+}
+
+.account-card {
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* سربرگ پروفایل */
+.account-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.account-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(14, 165, 165, 0.25);
+}
+
+.account-header-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.account-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+.account-subtitle {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    margin: 0;
+}
+
+/* اطلاعات کاربر */
+.account-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 28px;
+}
+
+.account-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition);
+}
+
+.account-info-row:hover {
+    background: var(--bg-soft);
+}
+
+.account-info-label {
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.account-info-value {
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 500;
+    text-align: left;
+    direction: ltr;
+    word-break: break-word;
+}
+
+/* برای متن‌های فارسی که نباید ltr شوند */
+.account-info-value:not(:empty) {
+    direction: rtl;
+    text-align: right;
+}
+
+/* اگر مقدار ایمیل یا شماره موبایل باشد، ltr بهتر است */
+.account-info-row:nth-child(3) .account-info-value,
+.account-info-row:nth-child(4) .account-info-value {
+    direction: ltr;
+    text-align: left;
+}
+
+/* دکمه‌ها */
+.account-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.account-logout-btn {
+    width: 100%;
+    padding: 11px;
+    font-size: 14.5px;
+    color: #991B1B;
+    border-color: #FECACA;
+    background: #FEF2F2;
+}
+
+.account-logout-btn:hover {
+    background: #FEE2E2;
+    border-color: #EF4444;
+    color: #991B1B;
+}
+
+/* موبایل */
+@media (max-width: 560px) {
+    .account-section {
+        padding: 40px 0;
+    }
+
+    .account-card {
+        padding: 24px 20px;
+    }
+
+    .account-header {
+        gap: 14px;
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+    }
+
+    .account-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .account-title {
+        font-size: 19px;
+    }
+
+    .account-info-row {
+        padding: 10px 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .account-info-value {
+        text-align: right;
+        direction: rtl;
+        width: 100%;
+    }
+
+    .account-info-row:nth-child(3) .account-info-value,
+    .account-info-row:nth-child(4) .account-info-value {
+        text-align: right;
+        direction: ltr;
+    }
+}
+.header-greeting {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-right: 12px;
+}
+
+@media (max-width: 768px) {
+    .header-greeting {
+        display: none;   /* در موبایل مخفی شود تا هدر شلوغ نشود */
+    }
+}

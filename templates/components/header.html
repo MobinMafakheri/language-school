@@ -4,12 +4,15 @@
             <a href="{% url 'home' %}" class="logo">
                 <span class="logo-mark">آ</span>
                 <span>آموزشگاه آتیه غرب</span>
+                <div class="header-greeting">
+                {% if user.is_authenticated %}
+                    سلام {{ user.first_name|default:user.username }} !
+                {% endif %}
+                </div>
             </a>
-
             <button class="menu-toggle" id="menuToggle" aria-label="منو">
                 <span></span>
             </button>
-
             <nav class="nav" id="mainNav">
                 <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
                     صفحه اصلی
@@ -20,7 +23,11 @@
                 <a href="{% url 'teacher_list' %}" class="{% if request.resolver_match.url_name == 'teacher_list' %}active{% endif %}">
                     استادان ما
                 </a>
-                <a href="{% url 'login' %}" class="btn-nav">ورود / ثبت‌نام</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'account' %}" class="btn-nav">حساب کاربری</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn-nav">ورود / ثبت‌نام</a>
+                {% endif %}
             </nav>
         </div>
     </div>

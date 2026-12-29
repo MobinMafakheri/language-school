@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}
+حساب کاربری — آموزشگاه آتیه غرب
+{% endblock %}
+
+{% block content %}
+
+<section class="account-section">
+
+    <div class="container">
+
+        <div class="account-card">
+
+            <!-- سربرگ پروفایل -->
+            <div class="account-header">
+                <div class="account-avatar">
+                    {{ user.first_name|first|default:user.username|first|upper }}
+                </div>
+                <div class="account-header-text">
+                    <h1 class="account-title">
+                        {% if user.first_name %}
+                            {{ user.first_name }} {{ user.last_name }}
+                        {% else %}
+                            {{ user.username }}
+                        {% endif %}
+                    </h1>
+                    <p class="account-subtitle">
+                       حساب کاربری من 
+                    </p>
+                </div>
+            </div>
+
+            <!-- اطلاعات کاربر -->
+            <div class="account-info">
+
+                <div class="account-info-row">
+                    <span class="account-info-label">نام</span>
+                    <span class="account-info-value">
+                        {{ user.first_name|default:"—" }}
+                    </span>
+                </div>
+
+                <div class="account-info-row">
+                    <span class="account-info-label">نام خانوادگی</span>
+                    <span class="account-info-value">
+                        {{ user.last_name|default:"—" }}
+                    </span>
+                </div>
+
+                <div class="account-info-row">
+                    <span class="account-info-label">شماره موبایل</span>
+                    <span class="account-info-value">
+                        {{ user.username }}
+                    </span>
+                </div>
+
+                <div class="account-info-row">
+                    <span class="account-info-label">ایمیل</span>
+                    <span class="account-info-value">
+                        {{ user.email|default:"ثبت نشده" }}
+                    </span>
+                </div>
+
+                <div class="account-info-row">
+                    <span class="account-info-label">تاریخ عضویت</span>
+                    <span class="account-info-value">
+                        {{ user.date_joined|date:"Y/m/d" }}
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- دکمه خروج -->
+            <div class="account-actions">
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline account-logout-btn">
+                        خروج از حساب
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
